@@ -1,10 +1,11 @@
+import BrandMark from "./BrandMark";
+
 type NavItem = {
   label: string;
   href: string;
 };
 
 type TopbarProps = {
-  scrolled: boolean;
   menuOpen: boolean;
   navItems: NavItem[];
   onToggleMenu: () => void;
@@ -12,13 +13,12 @@ type TopbarProps = {
 };
 
 function Topbar({
-  scrolled,
   menuOpen,
   navItems,
   onToggleMenu,
   onNavigate,
 }: TopbarProps) {
-  const handleLinkClick = (
+  const handleClick = (
     event: React.MouseEvent<HTMLAnchorElement>,
     href: string
   ) => {
@@ -27,39 +27,57 @@ function Topbar({
   };
 
   return (
-    <header className={`topbar ${scrolled ? "topbar--solid" : ""}`}>
-      <div className="topbar__pill">
+    <header className="topbar">
+      <div className="topbar__bar">
         <a
-          className="brand"
+          className="topbar__brand"
           href="#home"
-          onClick={(e) => handleLinkClick(e, "#home")}
+          onClick={(e) => handleClick(e, "#home")}
         >
-          <span className="brand__mark">TVH</span>
-          <span className="brand__text">Trần Văn Hậu</span>
+          <BrandMark size={24} />
+          <span className="topbar__wordmark">Trần Văn Hậu</span>
         </a>
 
-        <button
-          type="button"
-          className="menu-toggle"
-          onClick={onToggleMenu}
-          aria-expanded={menuOpen}
-          aria-label="Mở menu điều hướng"
-        >
-          <span />
-          <span />
-        </button>
-
-        <nav className={`nav ${menuOpen ? "nav--open" : ""}`}>
+        <nav className={`topbar__nav ${menuOpen ? "is-open" : ""}`}>
           {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              onClick={(e) => handleLinkClick(e, item.href)}
+              className="topbar__link"
+              onClick={(e) => handleClick(e, item.href)}
             >
               {item.label}
             </a>
           ))}
         </nav>
+
+        <div className="topbar__actions">
+          <a
+            href="https://github.com/TrVHau"
+            target="_blank"
+            rel="noreferrer"
+            className="topbar__gh"
+          >
+            GITHUB ↗
+          </a>
+          <a
+            href="#contact"
+            className="button button--primary button--nav"
+            onClick={(e) => handleClick(e, "#contact")}
+          >
+            LIÊN HỆ
+          </a>
+          <button
+            type="button"
+            className={`menu-toggle ${menuOpen ? "is-open" : ""}`}
+            onClick={onToggleMenu}
+            aria-expanded={menuOpen}
+            aria-label="Mở menu điều hướng"
+          >
+            <span />
+            <span />
+          </button>
+        </div>
       </div>
     </header>
   );

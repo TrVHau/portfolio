@@ -1,29 +1,24 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import AchievementsSection from "./components/AchievementsSection";
-import ContactSection from "./components/ContactSection";
+import DisclosureSection from "./components/DisclosureSection";
 import Footer from "./components/Footer";
-import IntroSequence from "./components/IntroSequence";
+import HeroSection from "./components/HeroSection";
 import ProjectsSection from "./components/ProjectsSection";
 import SkillsSection from "./components/SkillsSection";
-import TechMarquee from "./components/TechMarquee";
 import Topbar from "./components/Topbar";
 import {
   achievements,
+  disclosureTiers,
   highlights,
-  marqueeRows,
   navItems,
   projects,
   skillGroups,
+  stackMarquee,
 } from "./data/portfolio";
-
-gsap.registerPlugin(ScrollTrigger);
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
 
@@ -32,105 +27,83 @@ function App() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    const onNativeScroll = () => setScrolled(window.scrollY > 24);
-    onNativeScroll();
-
     let lenis: Lenis | null = null;
-    let tick: ((time: number) => void) | null = null;
+    let rafId = 0;
 
     if (!reducedMotion) {
       lenis = new Lenis({
-        duration: 1.15,
+        duration: 1.1,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
-        touchMultiplier: 1.4,
+        touchMultiplier: 1.35,
       });
       lenisRef.current = lenis;
 
-      lenis.on("scroll", ({ scroll }) => {
-        setScrolled(scroll > 24);
-        ScrollTrigger.update();
-      });
-
-      tick = (time: number) => {
-        lenis?.raf(time * 1000);
+      const loop = (time: number) => {
+        lenis?.raf(time);
+        rafId = requestAnimationFrame(loop);
       };
-      gsap.ticker.add(tick);
-      gsap.ticker.lagSmoothing(0);
-    } else {
-      window.addEventListener("scroll", onNativeScroll, { passive: true });
+      rafId = requestAnimationFrame(loop);
     }
 
-    let cancelled = false;
-    document.fonts?.ready.then(() => {
-      if (!cancelled) {
-        ScrollTrigger.sort();
-        ScrollTrigger.refresh();
-      }
-    });
+    const revealNodes = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-reveal]")
+    );
+
+    if (reducedMotion) {
+      revealNodes.forEach((node) => node.classList.add("is-revealed"));
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    if (!reducedMotion) {
+      revealNodes.forEach((node) => observer.observe(node));
+    }
 
     return () => {
-      cancelled = true;
-      if (tick) {
-        gsap.ticker.remove(tick);
-      }
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
       if (lenis) {
         lenis.destroy();
         lenisRef.current = null;
       }
-      window.removeEventListener("scroll", onNativeScroll);
     };
   }, []);
 
-  const scrollToY = useCallback((y: number) => {
+  const scrollToTarget = useCallback((href: string) => {
     setMenuOpen(false);
-    const targetY = Math.max(0, y);
+
+    if (href === "#home") {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { duration: 1.05 });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+
+    const target = document.querySelector<HTMLElement>(href);
+    if (!target) return;
+
+    const offset = href === "#about" ? 0 : -86;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(targetY, { duration: 1.1 });
+      lenisRef.current.scrollTo(target, { offset, duration: 1.05 });
     } else {
-      window.scrollTo({ top: targetY, behavior: "smooth" });
+      const top =
+        target.getBoundingClientRect().top + window.scrollY + offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
     }
   }, []);
-
-  const scrollToTarget = useCallback(
-    (href: string) => {
-      setMenuOpen(false);
-
-      if (href === "#home") {
-        scrollToY(0);
-        return;
-      }
-
-      if (href === "#about") {
-        const introPin = ScrollTrigger.getById("intro-pin");
-        if (introPin) {
-          scrollToY(introPin.start + (introPin.end - introPin.start) * 0.82);
-          return;
-        }
-      }
-
-      if (href === "#projects") {
-        const projectsPin = ScrollTrigger.getById("projects-pin");
-        if (projectsPin) {
-          scrollToY(projectsPin.start + 4);
-          return;
-        }
-      }
-
-      const target = document.querySelector(href);
-      if (!target) return;
-
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(target as HTMLElement, {
-          offset: -72,
-          duration: 1.1,
-        });
-      } else {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    },
-    [scrollToY]
-  );
 
   const handleContactSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -142,7 +115,6 @@ function App() {
   return (
     <div className="app-shell">
       <Topbar
-        scrolled={scrolled}
         menuOpen={menuOpen}
         navItems={navItems}
         onToggleMenu={() => setMenuOpen((value) => !value)}
@@ -150,19 +122,21 @@ function App() {
       />
 
       <main>
-        <div className="dark-universe">
-          <IntroSequence highlights={highlights} onNavigateTo={scrollToTarget} />
-          <ProjectsSection projects={projects} onScrollToY={scrollToY} />
-          <SkillsSection skillGroups={skillGroups} />
-        </div>
-
-        <div className="light-surface">
-          <TechMarquee rows={marqueeRows} />
-          <AchievementsSection achievements={achievements} />
-          <ContactSection submitted={submitted} onSubmit={handleContactSubmit} />
-          <Footer onNavigateTo={scrollToTarget} />
-        </div>
+        <HeroSection
+          stackMarquee={stackMarquee}
+          onNavigateTo={scrollToTarget}
+        />
+        <DisclosureSection tiers={disclosureTiers} highlights={highlights} />
+        <ProjectsSection projects={projects} />
+        <SkillsSection skillGroups={skillGroups} />
+        <AchievementsSection achievements={achievements} />
       </main>
+
+      <Footer
+        submitted={submitted}
+        onSubmit={handleContactSubmit}
+        onNavigateTo={scrollToTarget}
+      />
     </div>
   );
 }

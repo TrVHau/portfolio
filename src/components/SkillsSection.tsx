@@ -1,72 +1,55 @@
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
 import type { SkillGroup } from "../data/portfolio";
-import SectionHeader from "./SectionHeader";
 
 type SkillsSectionProps = {
   skillGroups: SkillGroup[];
 };
 
 function SkillsSection({ skillGroups }: SkillsSectionProps) {
-  const gridRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const grid = gridRef.current;
-    if (!grid) return;
-
-    const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const cards = grid.querySelectorAll<HTMLElement>(".skill-card");
-      gsap.from(cards, {
-        opacity: 0,
-        y: 30,
-        duration: 0.65,
-        stagger: 0.1,
-        ease: "power2.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: grid,
-          start: "top 82%",
-          once: true,
-        },
-      });
-    });
-
-    return () => mm.revert();
-  }, []);
-
   return (
-    <section id="skills" className="skills-section">
+    <section id="skills" className="obsidian-band obsidian-band--skills">
       <div className="container">
-        <SectionHeader
-          pill="KỸ NĂNG CỐT LÕI"
-          title="Bộ skill hướng tới ship thật."
-          description="Từ giao diện mượt mà, backend hiệu năng cao, hệ thống Linux/Rust cho tới smart contract on-chain."
-          theme="dark"
-          align="center"
-        />
+        <div className="band-rule band-rule--subtle" data-reveal="rule" aria-hidden="true" />
 
-        <div ref={gridRef} className="skills-grid">
-          {skillGroups.map((group, idx) => (
-            <article key={group.title} className="skill-card">
-              <div className="skill-card__top">
-                <span className="skill-card__index">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <span className="skill-card__count">
-                  {group.items.length} công nghệ
-                </span>
-              </div>
-              <h3 className="skill-card__title">{group.title}</h3>
-              <div className="skill-card__tags">
-                {group.items.map((skill) => (
-                  <span key={skill} className="space-tag">
-                    {skill}
+        <div className="skills-split">
+          <div className="skills-split__intro" data-reveal="up">
+            <span className="band-eyebrow">● 04 NHÓM KỸ NĂNG</span>
+            <h2 className="band-title band-title--compact">
+              Năng lực kỹ thuật &amp; công cụ
+            </h2>
+            <p className="band-sub">
+              Phạm vi công nghệ sử dụng thực tế trong các dự án web, backend,
+              Linux/Rust và smart contract.
+            </p>
+          </div>
+
+          <div className="faq-list" data-reveal="up">
+            {skillGroups.map((group, idx) => (
+              <details
+                key={group.title}
+                className="faq-item"
+                name="skills-accordion"
+                open={idx === 0}
+              >
+                <summary className="faq-item__trigger">
+                  <span className="faq-item__index">
+                    {String(idx + 1).padStart(2, "0")}
                   </span>
-                ))}
-              </div>
-            </article>
-          ))}
+                  <span className="faq-item__title">{group.title}</span>
+                  <span className="faq-item__icon" aria-hidden="true" />
+                </summary>
+                <div className="faq-item__content">
+                  <p className="faq-item__summary">{group.summary}</p>
+                  <div className="faq-item__tags">
+                    {group.items.map((skill) => (
+                      <span key={skill} className="mono-tag mono-tag--cyan">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </section>
