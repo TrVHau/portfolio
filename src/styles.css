@@ -850,7 +850,252 @@ button {
 }
 
 /* ----------------------------------------------------------
-   3. Obsidian Bands (Projects #191919 Grid, Skills FAQ, Achievements)
+   3. Sticky Orbital Projects Showcase (Orbital Canvas + Shield Editorial)
+   ---------------------------------------------------------- */
+.orbital-track {
+  position: relative;
+  min-height: 520svh;
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.orbital-sticky {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  background: var(--color-black);
+}
+
+.orbital-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.orbital-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 100svh;
+  padding: 88px 0 32px;
+}
+
+.orbital-rule {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.45);
+  margin-bottom: 24px;
+}
+
+.orbital-hud {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.orbital-hud__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.orbital-counter {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--orbital-accent, var(--color-cyan));
+}
+
+.orbital-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.orbital-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.72);
+  color: var(--color-gray-400);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.orbital-tab:hover,
+.orbital-tab.is-active {
+  border-color: var(--tab-accent, var(--color-cyan));
+  color: var(--color-black);
+  background: var(--tab-accent, var(--color-cyan));
+}
+
+.orbital-stage {
+  position: relative;
+  flex: 1;
+  display: grid;
+  align-items: center;
+}
+
+.orbital-slide {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 48px;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.22s ease, visibility 0s linear 0.18s;
+}
+
+.orbital-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition: opacity 0.42s var(--ease-soft) 0.1s,
+    transform 0.48s var(--ease-soft) 0.1s, visibility 0s linear 0s;
+}
+
+.orbital-slide__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.orbital-slide__num {
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-white);
+}
+
+.orbital-slide__cat {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--slide-accent, var(--color-cyan));
+}
+
+.orbital-slide__title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.1rem, 3.8vw, 3.3rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: var(--color-white);
+}
+
+.orbital-slide__desc {
+  margin: 0 0 20px;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--color-gray-400);
+}
+
+.orbital-slide__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 24px;
+}
+
+.orbital-frame {
+  display: block;
+  border-radius: var(--radius-panel);
+  padding: 12px;
+  background: #0d0d0d;
+  border: 1px solid
+    color-mix(in srgb, var(--slide-accent, #c4ffff) 42%, transparent);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  transition: transform 0.35s var(--ease-soft), border-color 0.25s ease;
+}
+
+.orbital-frame:hover {
+  transform: translateY(-4px);
+  border-color: var(--slide-accent, var(--color-cyan));
+}
+
+.orbital-frame__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--color-gray-400);
+}
+
+.orbital-frame__bar > span:last-child {
+  color: var(--slide-accent, var(--color-cyan));
+}
+
+.orbital-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #141414;
+}
+
+.orbital-foot {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.orbital-progress {
+  flex: 1;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.orbital-progress__fill {
+  width: 100%;
+  height: 100%;
+  background: var(--orbital-accent, var(--color-cyan));
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.orbital-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--color-gray-400);
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------------------
+   4. Obsidian Bands (Skills FAQ & Achievements)
    ---------------------------------------------------------- */
 .obsidian-band {
   background: var(--color-black);
@@ -1382,6 +1627,45 @@ button {
     padding: 64px 0;
   }
 
+  .orbital-track {
+    min-height: auto;
+  }
+
+  .orbital-sticky {
+    position: static;
+    min-height: auto;
+    padding: 64px 0;
+  }
+
+  .orbital-inner {
+    min-height: auto;
+    padding: 0;
+  }
+
+  .orbital-hud__right,
+  .orbital-foot {
+    display: none;
+  }
+
+  .orbital-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .orbital-slide {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    pointer-events: auto;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
+    border-radius: var(--radius-panel);
+    background: var(--surface-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
   .disclosure-grid,
   .band-header,
   .skills-split,
@@ -1415,5 +1699,38 @@ button {
     position: static;
     min-height: auto;
     padding: 72px 0;
+  }
+
+  .orbital-track {
+    min-height: auto;
+  }
+
+  .orbital-sticky {
+    position: static;
+    min-height: auto;
+    padding: 72px 0;
+  }
+
+  .orbital-inner {
+    min-height: auto;
+    padding: 0;
+  }
+
+  .orbital-hud__right,
+  .orbital-foot {
+    display: none;
+  }
+
+  .orbital-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .orbital-slide {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    pointer-events: auto;
   }
 }

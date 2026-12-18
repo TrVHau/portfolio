@@ -11,6 +11,8 @@ export type Project = {
   tags: string[];
   image: string;
   href: string;
+  accent: string;
+  accentRgb: [number, number, number];
 };
 
 export type Achievement = {
@@ -172,6 +174,8 @@ export const projects: Project[] = [
     tags: ["NestJS", "Go", "PostgreSQL", "Redis", "Solidity", "React"],
     image: "https://opengraph.githubassets.com/1/TrVHau/hau-cex",
     href: "https://github.com/TrVHau/hau-cex",
+    accent: "#c4ffff",
+    accentRgb: [196, 255, 255],
   },
   {
     name: "MultiWiFi",
@@ -181,6 +185,8 @@ export const projects: Project[] = [
     tags: ["Rust", "C11", "GTK4", "Linux", "Networking", "MPTCP"],
     image: "https://opengraph.githubassets.com/1/TrVHau/multi-wifi",
     href: "https://github.com/TrVHau/multi-wifi",
+    accent: "#c1ffd9",
+    accentRgb: [193, 255, 217],
   },
   {
     name: "Melors",
@@ -190,6 +196,8 @@ export const projects: Project[] = [
     tags: ["Rust", "TUI", "Audio", "Linux"],
     image: "https://opengraph.githubassets.com/1/TrVHau/melors",
     href: "https://github.com/TrVHau/melors",
+    accent: "#c4b5fd",
+    accentRgb: [196, 181, 253],
   },
   {
     name: "Mini Lending Protocol",
@@ -199,6 +207,8 @@ export const projects: Project[] = [
     tags: ["Solidity", "DeFi", "Hardhat", "React", "TypeScript"],
     image: "https://opengraph.githubassets.com/1/TrVHau/Mini-lending-protocol",
     href: "https://github.com/TrVHau/Mini-lending-protocol",
+    accent: "#4ea5b2",
+    accentRgb: [78, 165, 178],
   },
   {
     name: "Mini Blockchain",
@@ -208,6 +218,8 @@ export const projects: Project[] = [
     tags: ["Rust", "Blockchain", "P2P", "CLI"],
     image: "https://opengraph.githubassets.com/1/TrVHau/mini-blockchain",
     href: "https://github.com/TrVHau/mini-blockchain",
+    accent: "#7dd3fc",
+    accentRgb: [125, 211, 252],
   },
   {
     name: "SuiChin Hackathon",
@@ -217,6 +229,8 @@ export const projects: Project[] = [
     tags: ["Hackathon", "Web3", "Product"],
     image: "https://opengraph.githubassets.com/1/TrVHau/SuiChin-hackathon",
     href: "https://github.com/TrVHau/SuiChin-hackathon",
+    accent: "#fde68a",
+    accentRgb: [253, 230, 138],
   },
 ];
 

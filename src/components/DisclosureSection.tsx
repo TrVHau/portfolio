@@ -4,9 +4,14 @@ import type { DisclosureTier } from "../data/portfolio";
 type DisclosureSectionProps = {
   tiers: DisclosureTier[];
   highlights: string[];
+  onScrollToY: (y: number) => void;
 };
 
-function DisclosureSection({ tiers, highlights }: DisclosureSectionProps) {
+function DisclosureSection({
+  tiers,
+  highlights,
+  onScrollToY,
+}: DisclosureSectionProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [activeTier, setActiveTier] = useState(0);
 
@@ -61,7 +66,7 @@ function DisclosureSection({ tiers, highlights }: DisclosureSectionProps) {
     const scrollable = Math.max(0, track.offsetHeight - window.innerHeight);
     const targetRatios = [0.02, 0.5, 0.88];
     const targetY = top + scrollable * (targetRatios[idx] ?? 0);
-    window.scrollTo({ top: targetY, behavior: "smooth" });
+    onScrollToY(targetY);
   };
 
   const current = tiers[activeTier] ?? tiers[0];

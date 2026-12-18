@@ -80,22 +80,28 @@ function App() {
     };
   }, []);
 
+  const scrollToY = useCallback((y: number) => {
+    setMenuOpen(false);
+    const targetY = Math.max(0, y);
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(targetY, { duration: 1.0 });
+    } else {
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+    }
+  }, []);
+
   const scrollToTarget = useCallback((href: string) => {
     setMenuOpen(false);
 
     if (href === "#home") {
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(0, { duration: 1.05 });
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+      scrollToY(0);
       return;
     }
 
     const target = document.querySelector<HTMLElement>(href);
     if (!target) return;
 
-    const offset = href === "#about" ? 0 : -86;
+    const offset = href === "#about" || href === "#projects" ? 0 : -86;
     if (lenisRef.current) {
       lenisRef.current.scrollTo(target, { offset, duration: 1.05 });
     } else {
@@ -103,7 +109,7 @@ function App() {
         target.getBoundingClientRect().top + window.scrollY + offset;
       window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
     }
-  }, []);
+  }, [scrollToY]);
 
   const handleContactSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -126,8 +132,12 @@ function App() {
           stackMarquee={stackMarquee}
           onNavigateTo={scrollToTarget}
         />
-        <DisclosureSection tiers={disclosureTiers} highlights={highlights} />
-        <ProjectsSection projects={projects} />
+        <DisclosureSection
+          tiers={disclosureTiers}
+          highlights={highlights}
+          onScrollToY={scrollToY}
+        />
+        <ProjectsSection projects={projects} onScrollToY={scrollToY} />
         <SkillsSection skillGroups={skillGroups} />
         <AchievementsSection achievements={achievements} />
       </main>
