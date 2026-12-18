@@ -29,23 +29,71 @@ export const navItems = [
 export const skillGroups: SkillGroup[] = [
   {
     title: "Front-end",
-    items: ["HTML", "CSS", "JavaScript", "TypeScript", "React"],
+    items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Vite", "GTK4"],
   },
   {
-    title: "Back-end",
-    items: ["Java", "Node.js", "Spring Boot"],
+    title: "Back-end & Systems",
+    items: ["Node.js", "NestJS", "Go", "Rust", "Java", "Spring Boot", "C/C++"],
   },
   {
-    title: "Blockchain",
-    items: ["Solidity", "Smart Contract", "Hardhat"],
+    title: "Blockchain & Data",
+    items: [
+      "Solidity",
+      "Smart Contract",
+      "Hardhat",
+      "wagmi / viem",
+      "PostgreSQL",
+      "Prisma",
+      "Redis",
+    ],
   },
   {
-    title: "Công cụ",
-    items: ["Git", "GitHub", "VS Code", "Linux"],
+    title: "Hệ thống & Công cụ",
+    items: ["Linux", "Docker", "Git", "GitHub", "Socket.IO", "D-Bus / nftables"],
   },
 ];
 
 export const projects: Project[] = [
+  {
+    name: "Hau CEX",
+    description:
+      "Sàn giao dịch tiền mã hóa spot mô phỏng end-to-end: NestJS API/Worker, matching engine viết bằng Go dùng số thập phân cố định, sổ cái kép PostgreSQL + Prisma, Redis Streams/Socket.IO realtime và smart contract ExchangeVault bằng Solidity.",
+    tags: ["NestJS", "Go", "PostgreSQL", "Redis", "Solidity", "React"],
+    image: "https://opengraph.githubassets.com/1/TrVHau/hau-cex",
+    href: "https://github.com/TrVHau/hau-cex",
+  },
+  {
+    name: "MultiWiFi",
+    description:
+      "Ứng dụng Linux desktop và system daemon cân bằng tải đa đường Wi-Fi (WRR qua nftables/policy routing) và gộp băng thông qua MPTCP tunnel — kết hợp giao diện C11/GTK4 với core & daemon viết bằng Rust.",
+    tags: ["Rust", "C11", "GTK4", "Linux", "Networking", "MPTCP"],
+    image: "https://opengraph.githubassets.com/1/TrVHau/multi-wifi",
+    href: "https://github.com/TrVHau/multi-wifi",
+  },
+  {
+    name: "Melors",
+    description:
+      "Trình phát nhạc terminal keyboard-first viết bằng Rust: quét thư viện đa định dạng, chỉnh tag metadata ngay trong TUI, đồng bộ lời bài hát .lrc, điều khiển MPRIS2 D-Bus và phổ âm thanh FFT thời gian thực.",
+    tags: ["Rust", "TUI", "Audio", "Linux"],
+    image: "https://opengraph.githubassets.com/1/TrVHau/melors",
+    href: "https://github.com/TrVHau/melors",
+  },
+  {
+    name: "Mini Lending Protocol",
+    description:
+      "Giao thức lending DeFi lấy cảm hứng từ Aave: hỗ trợ đa tài sản thế chấp, AToken/VariableDebtToken, tính lãi suất theo độ chính xác RAY (1e27), thanh lý và dashboard React + wagmi/viem kết nối Hardhat.",
+    tags: ["Solidity", "DeFi", "Hardhat", "React", "TypeScript"],
+    image: "https://opengraph.githubassets.com/1/TrVHau/Mini-lending-protocol",
+    href: "https://github.com/TrVHau/Mini-lending-protocol",
+  },
+  {
+    name: "Mini Blockchain",
+    description:
+      "Blockchain mini viết lại hoàn toàn bằng Rust để đi sâu vào lõi: tạo ví, ký giao dịch, đào block, mempool và đồng bộ chuỗi giữa nhiều node qua mạng P2P mesh kèm giao diện REPL tương tác.",
+    tags: ["Rust", "Blockchain", "P2P", "CLI"],
+    image: "https://opengraph.githubassets.com/1/TrVHau/mini-blockchain",
+    href: "https://github.com/TrVHau/mini-blockchain",
+  },
   {
     name: "SuiChin Hackathon",
     description:
@@ -53,30 +101,6 @@ export const projects: Project[] = [
     tags: ["Hackathon", "Web3", "Product"],
     image: "https://opengraph.githubassets.com/1/TrVHau/SuiChin-hackathon",
     href: "https://github.com/TrVHau/SuiChin-hackathon",
-  },
-  {
-    name: "Mini Lending Protocol",
-    description:
-      "Mini protocol cho bài toán lending trong DeFi - logic thế chấp, luồng vay-trả và tư duy thiết kế smart contract có thể mở rộng.",
-    tags: ["DeFi", "Smart Contract", "Blockchain"],
-    image: "https://opengraph.githubassets.com/1/TrVHau/Mini-lending-protocol",
-    href: "https://github.com/TrVHau/Mini-lending-protocol",
-  },
-  {
-    name: "CoffeeChain",
-    description:
-      "Kết hợp trải nghiệm mua hàng, nhận diện thương hiệu và luồng thao tác mượt - web app thực chiến có màu sắc product rõ ràng.",
-    tags: ["Commerce", "UI", "Brand"],
-    image: "https://opengraph.githubassets.com/1/TrVHau/CoffeeChain",
-    href: "https://github.com/TrVHau/CoffeeChain",
-  },
-  {
-    name: "ChessWeb",
-    description:
-      "Ứng dụng cờ vua trên web - logic game state, luật cờ đầy đủ và tương tác thời gian thực. Càng vào sâu càng lộ tay nghề.",
-    tags: ["Game", "React", "Interaction"],
-    image: "https://opengraph.githubassets.com/1/Sagitoaz/ChessWeb",
-    href: "https://github.com/Sagitoaz/ChessWeb",
   },
 ];
 

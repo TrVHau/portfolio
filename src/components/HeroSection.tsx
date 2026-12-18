@@ -52,11 +52,11 @@ function HeroSection({ highlights }: HeroSectionProps) {
           </div>
           <div className="stat-item">
             <span className="stat-item__label">Dự án</span>
-            <span className="stat-item__value">4 nổi bật</span>
+            <span className="stat-item__value">6 nổi bật</span>
           </div>
           <div className="stat-item">
             <span className="stat-item__label">Ngôn ngữ</span>
-            <span className="stat-item__value">5 techs</span>
+            <span className="stat-item__value">6+ ngôn ngữ</span>
           </div>
           <div className="stat-item">
             <span className="stat-item__label">Email</span>
