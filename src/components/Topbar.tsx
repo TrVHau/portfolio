@@ -8,7 +8,7 @@ type TopbarProps = {
   menuOpen: boolean;
   navItems: NavItem[];
   onToggleMenu: () => void;
-  onNavigate: () => void;
+  onNavigate: (href: string) => void;
 };
 
 function Topbar({
@@ -18,10 +18,22 @@ function Topbar({
   onToggleMenu,
   onNavigate,
 }: TopbarProps) {
+  const handleLinkClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    event.preventDefault();
+    onNavigate(href);
+  };
+
   return (
     <header className={`topbar ${scrolled ? "topbar--solid" : ""}`}>
-      <div className="container topbar__inner">
-        <a className="brand" href="#home" onClick={onNavigate}>
+      <div className="topbar__pill">
+        <a
+          className="brand"
+          href="#home"
+          onClick={(e) => handleLinkClick(e, "#home")}
+        >
           <span className="brand__mark">TVH</span>
           <span className="brand__text">Trần Văn Hậu</span>
         </a>
@@ -39,7 +51,11 @@ function Topbar({
 
         <nav className={`nav ${menuOpen ? "nav--open" : ""}`}>
           {navItems.map((item) => (
-            <a key={item.href} href={item.href} onClick={onNavigate}>
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={(e) => handleLinkClick(e, item.href)}
+            >
               {item.label}
             </a>
           ))}
